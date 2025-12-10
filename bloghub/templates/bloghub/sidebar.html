@@ -1,0 +1,135 @@
+<!-- About Section -->
+<div class="sidebar-card">
+  <h5><i class="fas fa-info-circle me-2"></i>About BlogHub</h5>
+  <p class="small text-muted">
+    Welcome to BlogHub! A modern platform where creativity meets technology.
+    Discover amazing stories, share your thoughts, and connect with fellow
+    writers and readers.
+  </p>
+  <div class="d-grid gap-2">
+    <a href="{% url 'about' %}" class="btn btn-outline-primary btn-sm">
+      <i class="fas fa-heart me-2"></i>Learn More
+    </a>
+    <a href="{% url 'contact' %}" class="btn btn-outline-success btn-sm">
+      <i class="fas fa-envelope me-2"></i>Get in Touch
+    </a>
+  </div>
+</div>
+
+<!-- Categories Section -->
+<div class="sidebar-card">
+  <h5><i class="fas fa-th-large me-2"></i>Categories</h5>
+  <div class="list-group list-group-flush">
+    <a
+      href="{% url 'post-list' %}"
+      class="list-group-item list-group-item-action border-0 px-0 {% if not category_selected %}active{% endif %}"
+    >
+      <i class="fas fa-home me-2"></i>All Stories
+    </a>
+    {% for cat in categories %}
+    <a
+      href="{% url 'category-posts' cat.slug %}"
+      class="list-group-item list-group-item-action border-0 px-0 {% if category_selected.slug == cat.slug %}active{% endif %}"
+    >
+      <i class="fas fa-folder me-2"></i>{{ cat.name }}
+      <span class="badge bg-secondary float-end">{{ cat.posts.count }}</span>
+    </a>
+    {% empty %}
+    <span class="text-muted small">No categories yet</span>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Popular Tags -->
+<div class="sidebar-card">
+  <h5><i class="fas fa-tags me-2"></i>Popular Tags</h5>
+  <div class="tag-cloud">
+    {% for tag in all_tags|slice:":15" %} {% if tag %}
+    <a href="{% url 'tag-posts' tag %}" class="tag"> #{{ tag }} </a>
+    {% endif %} {% empty %}
+    <span class="text-muted small">No tags yet</span>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Recent Posts -->
+<div class="sidebar-card">
+  <h5><i class="fas fa-clock me-2"></i>Recent Stories</h5>
+  {% for post in recent_posts|slice:":5" %}
+  <div class="d-flex mb-3">
+    {% if post.image %}
+    <img
+      src="{{ post.image.url }}"
+      class="flex-shrink-0 rounded"
+      width="60"
+      height="60"
+      style="object-fit: cover"
+      alt="{{ post.title }}"
+    />
+    {% else %}
+    <div
+      class="flex-shrink-0 bg-gradient rounded d-flex align-items-center justify-content-center"
+      style="width: 60px; height: 60px"
+    >
+      <i class="fas fa-image text-white"></i>
+    </div>
+    {% endif %}
+    <div class="ms-3">
+      <h6 class="mb-1">
+        <a
+          href="{% url 'post-detail' post.pk %}"
+          class="text-decoration-none text-dark"
+        >
+          {{ post.title|truncatechars:40 }}
+        </a>
+      </h6>
+      <small class="text-muted">
+        <i class="fas fa-calendar me-1"></i>{{ post.published_date|date:"M d" }}
+      </small>
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted small">No recent posts</p>
+  {% endfor %}
+</div>
+
+<!-- Trending Authors -->
+<div class="sidebar-card">
+  <h5><i class="fas fa-fire me-2"></i>Trending Authors</h5>
+  {% for author in trending_authors|slice:":5" %}
+  <div class="d-flex align-items-center mb-3">
+    <img
+      src="https://ui-avatars.com/api/?name={{ author.author__username }}&background=6366f1&color=fff&size=40"
+      class="rounded-circle me-3"
+      width="40"
+      height="40"
+      alt="{{ author.author__username }}"
+    />
+    <div>
+      <h6 class="mb-0">{{ author.author__username }}</h6>
+      <small class="text-muted"
+        >{{ author.post_count }} post{{ author.post_count|pluralize }}</small
+      >
+    </div>
+  </div>
+  {% empty %}
+  <p class="text-muted small">No trending authors</p>
+  {% endfor %}
+</div>
+
+<!-- Newsletter Signup -->
+<div class="sidebar-card bg-gradient text-white">
+  <h5 class="text-white"><i class="fas fa-bell me-2"></i>Stay Updated</h5>
+  <p class="small mb-3">Get the latest stories delivered to your inbox!</p>
+  <form class="d-grid">
+    <input
+      type="email"
+      class="form-control mb-2"
+      placeholder="Your email address"
+      required
+    />
+    <button type="submit" class="btn btn-light">
+      <i class="fas fa-paper-plane me-2"></i>Subscribe
+    </button>
+  </form>
+</div>

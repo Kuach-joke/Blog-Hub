@@ -1,0 +1,22 @@
+{% extends "bloghub/base.html" %} {% load static %} {% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6"><br><br><br><br><br><br><br>
+    <div class="card">
+      <div class="card-body text-center">
+        <h2>{{ profile.user.username }}'s Profile</h2>
+        {% if profile.avatar %}
+        <img
+          src="{{ profile.avatar.url }}"
+          class="avatar mb-3 mx-auto d-block"
+          alt="User avatar"
+        />
+        {% endif %}
+        <p class="mb-2"><strong>Bio:</strong> {{ profile.bio|linebreaks }}</p>
+        <a href="{% url 'profile_edit' %}" class="btn btn-primary"
+          >Edit Profile</a
+        >
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
